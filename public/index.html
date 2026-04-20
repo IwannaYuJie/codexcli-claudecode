@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tri-Chat 控制台</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-marks">
+            <span class="bm bm-claude"></span>
+            <span class="bm bm-codex"></span>
+          </div>
+          <div class="brand-copy">
+            <span class="label-caps">Tri-Chat</span>
+            <h1>联合控制台</h1>
+          </div>
+        </div>
+
+        <form id="session-form" class="sidebar-block">
+          <div class="block-header">
+            <span class="label-caps">新建会话</span>
+          </div>
+          <div class="field">
+            <label class="field-label">标题</label>
+            <input name="title" placeholder="例如：支付模块重构讨论" required />
+          </div>
+          <div class="field">
+            <label class="field-label">目标</label>
+            <textarea name="goal" rows="3" placeholder="告诉 Claude 和 Codex 这轮要一起分析什么" required></textarea>
+          </div>
+          <div class="field">
+            <label class="field-label">仓库路径 <span class="field-opt">可选</span></label>
+            <input name="repoPath" placeholder="/path/to/repo" />
+          </div>
+          <button type="submit" class="btn-primary">创建并进入</button>
+        </form>
+
+        <div class="sidebar-block">
+          <div class="block-header">
+            <span class="label-caps">会话列表</span>
+            <button id="refresh-sessions" type="button" class="btn-ghost-sm">刷新</button>
+          </div>
+          <div id="session-list" class="session-list empty">暂无会话</div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="timeline-col">
+
+          <div class="mission-bar">
+            <div class="mission-info">
+              <h2 id="session-title">请选择一个会话</h2>
+              <p id="session-goal" class="mission-goal">创建或选择一个会话后开始讨论。</p>
+            </div>
+            <div class="mission-controls">
+              <span class="label-caps">广播目标</span>
+              <div class="toggles">
+                <label class="ch-toggle ch-claude">
+                  <input type="checkbox" value="claude" checked />
+                  <span class="ch-face"><span class="ch-pip"></span>Claude</span>
+                </label>
+                <label class="ch-toggle ch-codex">
+                  <input type="checkbox" value="codex" checked />
+                  <span class="ch-face"><span class="ch-pip"></span>Codex</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div id="status-strip" class="status-strip empty">等待会话状态。</div>
+
+          <div class="timeline-shell">
+            <div class="timeline-head">
+              <span class="label-caps">共享时间线</span>
+              <span id="timeline-meta" class="timeline-meta">等待会话加载</span>
+            </div>
+            <div id="timeline" class="timeline empty">创建或选择一个会话后开始讨论。</div>
+          </div>
+
+          <form id="message-form" class="composer">
+            <div class="composer-toprow">
+              <span id="composer-hint" class="composer-hint">默认会把共享摘要和最近对话一起带上。</span>
+              <span class="shortcut-badge">⌘↵</span>
+            </div>
+            <textarea id="message-input" rows="3" placeholder="输入你的需求，这条消息会同时发给 Claude 和 Codex。" required></textarea>
+            <div class="composer-footer">
+              <span id="composer-targets" class="composer-targets">广播到 Claude、Codex</span>
+              <button type="submit" class="btn-send">发送</button>
+            </div>
+          </form>
+
+        </div>
+
+        <aside class="status-col">
+
+          <div class="status-block">
+            <div class="block-header">
+              <span class="label-caps">频道状态</span>
+            </div>
+            <div id="channel-health" class="health-grid empty">尚未连接任何频道。</div>
+          </div>
+
+          <div class="status-block">
+            <div class="block-header">
+              <span class="label-caps">共享摘要</span>
+            </div>
+            <pre id="shared-summary" class="shared-summary empty">暂无摘要</pre>
+          </div>
+
+          <div class="status-block">
+            <div class="block-header">
+              <span class="label-caps">运行日志</span>
+            </div>
+            <div id="run-status" class="run-feed empty">尚未触发 agent 运行。</div>
+          </div>
+
+        </aside>
+      </main>
+
+    </div>
+
+    <template id="message-template">
+      <article class="message">
+        <div class="msg-header">
+          <div class="msg-author">
+            <span class="author-pip"></span>
+            <span class="author-name"></span>
+          </div>
+          <span class="msg-time"></span>
+        </div>
+        <pre class="msg-body"></pre>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

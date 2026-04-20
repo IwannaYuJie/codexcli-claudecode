@@ -1,0 +1,4 @@
+tri-chat.sqlite
+tri-chat.sqlite-shm
+tri-chat.sqlite-wal
+.env
